@@ -1,0 +1,23 @@
+<launch>
+  <arg name="active" default="true" doc="是否激活跟随功能"/>
+  <arg name="enable_opencv" default="false" doc="是否启用OpenCV可视化(调试用)"/>
+  <arg name="enable_web" default="true" doc="是否启用Web可视化"/>
+
+  <node pkg="ros1_track" type="robot_nexus" name="robot_nexus" output="screen">
+    <param name="active" value="$(arg active)"/>
+    <param name="enable_opencv" value="$(arg enable_opencv)"/>
+    <param name="enable_web" value="$(arg enable_web)"/>
+    <param name="web_root" value="$(find ros1_track)/web"/>
+  </node>
+
+  <!-- 雷达节点 -->
+  <node pkg="cspc_lidar" type="cspc_lidar" name="cspc_lidar" output="screen">
+    <param name="frame_id" type="string" value="laser_link"/>
+    <param name="port" type="string" value="/dev/ttyUSB0"/>
+    <param name="baud_rate" type="int" value="230400"/>
+    <param name="version" type="int" value="4"/>
+  </node>
+
+  <!-- 底盘驱动 -->
+  <!-- <include file="$(find ros1_track)/launch/d1_bringup.launch"/> -->
+</launch>

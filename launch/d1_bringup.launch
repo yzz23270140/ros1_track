@@ -1,0 +1,5 @@
+<launch>
+  <node pkg="d1_bringup" type="d1_core" name="d1_core_node" output="screen">
+    <rosparam command="load" file="$(find d1_bringup)/config/d1_params.yaml"/>
+  </node>
+</launch>

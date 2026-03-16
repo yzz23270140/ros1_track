@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>ros1_track</name>
+  <version>1.0.0</version>
+  <description>机器狗后端服务节点</description>
+  <maintainer email="zhangwanjie@6-robot.com">ZhangWanjie</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>roscpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>std_msgs</depend>
+
+  <export>
+  </export>
+</package>
